@@ -3,29 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Обратная связь - Shelby lab</title>
+  <title>Запись на мойку - Shelby lab</title>
   <link rel="stylesheet" href="contact.css">
 </head>
 <body>
-  <!-- ШАПКА С КНОПКОЙ ГЛАВНАЯ -->
   <div class="header">
     <div class="container">
       <a href="index.html" class="home-btn">← ГЛАВНАЯ</a>
     </div>
   </div>
 
-  <!-- ФОРМА СВЯЗИ -->
   <div class="container">
     <div class="form-box">
-      <h1>СВЯЗАТЬСЯ С НАМИ</h1>
-      
-      <form>
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="tel" placeholder="Номер телефона" required>
-        <textarea rows="5" placeholder="Ваше сообщение" required></textarea>
-        <button type="submit">ОТПРАВИТЬ</button>
+      <h1>ЗАПИСАТЬСЯ НА МОЙКУ</h1>
+
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Номер телефона" required>
+        <textarea name="message" rows="5" placeholder="Комментарий (марка авто, удобное время, услуги)"></textarea>
+        <button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
       </form>
     </div>
   </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+      this.reset();
+    });
+  </script>
 </body>
 </html>
